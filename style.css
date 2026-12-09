@@ -1834,3 +1834,64 @@ a {
         max-width: 100%;
     }
 }
+
+
+/* Acesso ao sistema interno NR Transportes */
+.topbar .nav-menu .acesso-colaborador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 10px;
+    color: #fff;
+    white-space: nowrap;
+    line-height: 1.4;
+    transition: background .2s ease, border-color .2s ease;
+}
+.topbar .nav-menu .acesso-colaborador:hover {
+    background: #043ba4;
+    border-color: #043ba4;
+    opacity: 1;
+}
+.acesso-colaborador-rodape {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.acesso-colaborador:focus-visible,
+.acesso-colaborador-rodape:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+@media (min-width: 1201px) {
+    .topbar .nav-wrap { gap: 18px; }
+    .topbar .nav-menu { gap: 14px; font-size: 14px; flex-wrap: nowrap; }
+    .topbar .botao-nav { font-size: 14px; padding-inline: 15px; white-space: nowrap; }
+}
+/* Antecipar somente a quebra do cabeçalho para acomodar o novo acesso. */
+@media (min-width: 981px) and (max-width: 1200px) {
+    .topbar .nav-wrap { display: flex; justify-content: space-between; gap: 15px; }
+    .topbar .botao-nav { margin-left: auto; }
+    .topbar .menu-toggle { display: inline-flex; flex-shrink: 0; }
+    .topbar .nav-menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        width: 100%; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 12px 20px 18px; background: rgba(13, 32, 50, .98);
+        z-index: 1000;
+    }
+    .topbar .nav-menu.open { display: flex; }
+    .topbar .nav-menu a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.10); }
+}
+@media (max-width: 1200px) {
+    .topbar .nav-menu { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; }
+    .topbar .nav-menu .acesso-colaborador {
+        width: 100%; margin-top: 8px; padding: 12px; border: 1px solid rgba(255,255,255,.55);
+    }
+}
